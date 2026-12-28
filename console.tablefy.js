@@ -183,6 +183,7 @@ console.tablefy = (...list) => {
   }
 
   function h_plot(L){
+    if (!L.length) return "";
     var lens = L.map(l =>
       Array.isArray(l) ?
       l.map(len =>

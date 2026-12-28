@@ -102,3 +102,12 @@ console.tablefy('test', [{ test: 'test' }], config);
 config.log = false;
 var tables = console.tablefy([ [ "John", "Smith" ], [ "Jane", "Doe" ] ], config);
 console.log(...tables);
+
+var assert = require('assert');
+var nested = console.tablefy([
+  {name: 'John', items: []},
+  {name: 'Jane', items: [['apples']]}
+], {log: false, orientation: 'horizontal'})[0];
+assert(nested.includes('John'));
+assert(nested.includes('Jane'));
+assert(nested.includes('apples'));
